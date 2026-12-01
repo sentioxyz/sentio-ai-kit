@@ -4842,37 +4842,6 @@
       ],
       "type": "string"
     },
-    "solidity_service.BaseChainConfig": {
-      "properties": {
-        "debugEndpoint": {
-          "type": "string"
-        },
-        "endpoint": {
-          "type": "string"
-        },
-        "oklinkChainShortName": {
-          "title": "Required if source_fetcher_type is OKLINK",
-          "type": "string"
-        },
-        "sourceFetcherApiKeys": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "sourceFetcherEndpoint": {
-          "type": "string"
-        },
-        "sourceFetcherTimeout": {
-          "format": "int64",
-          "type": "string"
-        },
-        "sourceFetcherType": {
-          "$ref": "#/definitions/solidity_service.SourceFetcherType"
-        }
-      },
-      "type": "object"
-    },
     "solidity_service.BlockOverrides": {
       "properties": {
         "baseFee": {
@@ -4906,14 +4875,6 @@
         },
         "forkId": {
           "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.CreateForkResponse": {
-      "properties": {
-        "fork": {
-          "$ref": "#/definitions/solidity_service.Fork"
         }
       },
       "type": "object"
@@ -4975,117 +4936,6 @@
       },
       "type": "object"
     },
-    "solidity_service.ExternalFork": {
-      "properties": {
-        "chainConfig": {
-          "$ref": "#/definitions/solidity_service.BaseChainConfig"
-        },
-        "nodeAdditionalHeaders": {
-          "title": "Additional headers for node requests",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.Fork": {
-      "properties": {
-        "createTime": {
-          "format": "date-time",
-          "type": "string"
-        },
-        "externalFork": {
-          "$ref": "#/definitions/solidity_service.ExternalFork",
-          "title": "presents if type = external_fork"
-        },
-        "extra": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "managedFork": {
-          "$ref": "#/definitions/solidity_service.ManagedFork",
-          "title": "presents if type = managed_fork"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "$ref": "#/definitions/solidity_service.ForkType",
-          "title": "Currently only external fork is supported"
-        },
-        "updateTime": {
-          "format": "date-time",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.ForkService.CreateForkBody": {
-      "properties": {
-        "fork": {
-          "$ref": "#/definitions/solidity_service.Fork"
-        }
-      },
-      "required": [
-        "fork"
-      ],
-      "type": "object"
-    },
-    "solidity_service.ForkService.UpdateForkBody": {
-      "properties": {
-        "fork": {
-          "$ref": "#/definitions/solidity_service.Fork"
-        }
-      },
-      "required": [
-        "fork"
-      ],
-      "type": "object"
-    },
-    "solidity_service.ForkType": {
-      "default": "MANAGED",
-      "enum": [
-        "MANAGED",
-        "EXTERNAL"
-      ],
-      "type": "string"
-    },
-    "solidity_service.GetForkInfoResponse": {
-      "properties": {
-        "currentBlockHash": {
-          "type": "string"
-        },
-        "currentBlockNumber": {
-          "type": "string"
-        },
-        "currentBlockTimestamp": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "environment": {
-          "$ref": "#/definitions/solidity_service.NodeEnvironment"
-        },
-        "forkConfig": {
-          "$ref": "#/definitions/solidity_service.NodeForkConfig"
-        },
-        "hardFork": {
-          "type": "string"
-        },
-        "transactionOrder": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.GetForkResponse": {
-      "properties": {
-        "fork": {
-          "$ref": "#/definitions/solidity_service.Fork"
-        }
-      },
-      "type": "object"
-    },
     "solidity_service.GetSimulationBundleResponse": {
       "properties": {
         "error": {
@@ -5129,77 +4979,6 @@
             "type": "object"
           },
           "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.ListForksResponse": {
-      "properties": {
-        "forks": {
-          "items": {
-            "$ref": "#/definitions/solidity_service.Fork",
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.ManagedFork": {
-      "properties": {
-        "chainId": {
-          "type": "string"
-        },
-        "parentBlockNumber": {
-          "format": "int64",
-          "type": "string"
-        },
-        "parentChainSpec": {
-          "$ref": "#/definitions/solidity_service.ChainIdentifier"
-        },
-        "parentRpcEndpoint": {
-          "type": "string"
-        },
-        "rpcEndpoint": {
-          "type": "string"
-        },
-        "version": {
-          "format": "int64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.NodeEnvironment": {
-      "properties": {
-        "baseFee": {
-          "type": "string"
-        },
-        "chainId": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "gasLimit": {
-          "type": "string"
-        },
-        "gasPrice": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.NodeForkConfig": {
-      "properties": {
-        "forkBlockNumber": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "forkRetryBackoff": {
-          "format": "uint64",
-          "type": "string"
-        },
-        "forkUrl": {
-          "type": "string"
         }
       },
       "type": "object"
@@ -5508,16 +5287,6 @@
       ],
       "type": "object"
     },
-    "solidity_service.SourceFetcherType": {
-      "default": "ETHERSCAN",
-      "enum": [
-        "ETHERSCAN",
-        "BLOCKSCOUT",
-        "OKLINK",
-        "ETHERSCAN_V2"
-      ],
-      "type": "string"
-    },
     "solidity_service.StateOverride": {
       "properties": {
         "balance": {
@@ -5533,14 +5302,6 @@
             "type": "string"
           },
           "type": "object"
-        }
-      },
-      "type": "object"
-    },
-    "solidity_service.UpdateForkResponse": {
-      "properties": {
-        "fork": {
-          "$ref": "#/definitions/solidity_service.Fork"
         }
       },
       "type": "object"
@@ -8892,74 +8653,6 @@
         ]
       }
     },
-    "/v1/solidity/{owner}/{slug}/fork": {
-      "get": {
-        "operationId": "ListForks",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/solidity_service.ListForksResponse"
-            }
-          }
-        },
-        "summary": "List all forks",
-        "tags": [
-          "Forks"
-        ]
-      },
-      "post": {
-        "operationId": "CreateFork",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "body",
-            "name": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/solidity_service.ForkService.CreateForkBody"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/solidity_service.CreateForkResponse"
-            }
-          }
-        },
-        "summary": "Create a fork",
-        "tags": [
-          "Forks"
-        ]
-      }
-    },
     "/v1/solidity/{owner}/{slug}/fork/{forkId}/bundle/{bundleId}/call_trace": {
       "get": {
         "operationId": "GetCallTraceOnForkBundle",
@@ -9237,159 +8930,6 @@
           }
         },
         "summary": "Get trace by transaction",
-        "tags": [
-          "Forks"
-        ]
-      }
-    },
-    "/v1/solidity/{owner}/{slug}/fork/{id}": {
-      "delete": {
-        "operationId": "DeleteFork",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "properties": {},
-              "type": "object"
-            }
-          }
-        },
-        "summary": "Delete fork by id",
-        "tags": [
-          "Forks"
-        ]
-      },
-      "get": {
-        "operationId": "GetFork",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/solidity_service.GetForkResponse"
-            }
-          }
-        },
-        "summary": "Get fork by id",
-        "tags": [
-          "Forks"
-        ]
-      },
-      "put": {
-        "operationId": "UpdateFork",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "body",
-            "name": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/solidity_service.ForkService.UpdateForkBody"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/solidity_service.UpdateForkResponse"
-            }
-          }
-        },
-        "summary": "Update fork by id",
-        "tags": [
-          "Forks"
-        ]
-      }
-    },
-    "/v1/solidity/{owner}/{slug}/fork/{id}/info": {
-      "get": {
-        "operationId": "GetForkInfo",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "owner",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "slug",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/solidity_service.GetForkInfoResponse"
-            }
-          }
-        },
-        "summary": "Get fork info by id",
         "tags": [
           "Forks"
         ]
