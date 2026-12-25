@@ -2645,116 +2645,6 @@
       "title": "Metrics query",
       "type": "object"
     },
-    "common.RetentionQuery": {
-      "properties": {
-        "criteria": {
-          "$ref": "#/definitions/common.RetentionQuery.Criteria"
-        },
-        "groupBy": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "interval": {
-          "$ref": "#/definitions/common.RetentionQuery.Interval"
-        },
-        "resources": {
-          "items": {
-            "$ref": "#/definitions/common.RetentionQuery.Resource",
-            "type": "object"
-          },
-          "title": "only support 2 resources",
-          "type": "array"
-        },
-        "segmentBy": {
-          "items": {
-            "$ref": "#/definitions/common.SegmentParameter",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "selectorExpr": {
-          "$ref": "#/definitions/common.SelectorExpr"
-        },
-        "windowSize": {
-          "format": "int32",
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
-    "common.RetentionQuery.Criteria": {
-      "default": "OnOrAfter",
-      "enum": [
-        "OnOrAfter",
-        "On"
-      ],
-      "type": "string"
-    },
-    "common.RetentionQuery.Filter": {
-      "properties": {
-        "propertyFilter": {
-          "$ref": "#/definitions/common.SelectorExpr"
-        },
-        "timeFilter": {
-          "$ref": "#/definitions/common.RetentionQuery.Filter.TimeFilter"
-        }
-      },
-      "type": "object"
-    },
-    "common.RetentionQuery.Filter.TimeFilter": {
-      "properties": {
-        "type": {
-          "$ref": "#/definitions/common.RetentionQuery.Filter.TimeFilter.Type"
-        }
-      },
-      "type": "object"
-    },
-    "common.RetentionQuery.Filter.TimeFilter.Type": {
-      "default": "Disable",
-      "enum": [
-        "Disable",
-        "FirstInTimeRange",
-        "FirstInGlobal"
-      ],
-      "type": "string"
-    },
-    "common.RetentionQuery.Interval": {
-      "properties": {
-        "unit": {
-          "$ref": "#/definitions/common.RetentionQuery.Interval.Unit"
-        },
-        "value": {
-          "format": "int32",
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
-    "common.RetentionQuery.Interval.Unit": {
-      "default": "Day",
-      "enum": [
-        "Day",
-        "Week",
-        "Month"
-      ],
-      "type": "string"
-    },
-    "common.RetentionQuery.Resource": {
-      "properties": {
-        "eventNames": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "filter": {
-          "$ref": "#/definitions/common.RetentionQuery.Filter"
-        }
-      },
-      "type": "object"
-    },
     "common.RichStruct": {
       "properties": {
         "fields": {
@@ -2830,17 +2720,6 @@
             "type": "object"
           },
           "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "common.SegmentParameter": {
-      "properties": {
-        "allUsers": {
-          "type": "boolean"
-        },
-        "cohortId": {
-          "type": "string"
         }
       },
       "type": "object"
@@ -3489,6 +3368,7 @@
     },
     "insights_service.DataSource": {
       "default": "METRICS",
+      "description": " - COHORTS: No longer served: a query with this data source is rejected. The value stays\nso that saved panels naming it still decode to it instead of to METRICS.",
       "enum": [
         "METRICS",
         "EVENTS",
@@ -3568,7 +3448,7 @@
       "properties": {
         "dataSource": {
           "$ref": "#/definitions/insights_service.DataSource",
-          "title": "type of the data, can be METRICS, EVENTS, PRICE, FORMULA, COHORTS"
+          "title": "type of the data, can be METRICS, EVENTS, PRICE, FORMULA"
         },
         "eventsQuery": {
           "$ref": "#/definitions/common.SegmentationQuery",
@@ -5281,9 +5161,6 @@
           },
           "type": "array"
         },
-        "retentionQuery": {
-          "$ref": "#/definitions/common.RetentionQuery"
-        },
         "segmentationQueries": {
           "items": {
             "$ref": "#/definitions/common.SegmentationQuery",
@@ -5308,6 +5185,7 @@
     },
     "web_service.Chart.DataSourceType": {
       "default": "METRICS",
+      "description": " - RETENTION: No longer served: such a panel renders a placeholder. The value stays so\nthat saved panels of this kind still decode to it instead of to METRICS.",
       "enum": [
         "METRICS",
         "NOTES",
