@@ -1739,126 +1739,6 @@
       ],
       "type": "string"
     },
-    "common.CohortsFilter": {
-      "properties": {
-        "aggregation": {
-          "$ref": "#/definitions/common.CohortsFilter.Aggregation"
-        },
-        "name": {
-          "type": "string"
-        },
-        "selectorExpr": {
-          "$ref": "#/definitions/common.SelectorExpr"
-        },
-        "symbol": {
-          "type": "boolean"
-        },
-        "timeRange": {
-          "$ref": "#/definitions/common.TimeRangeLite"
-        }
-      },
-      "type": "object"
-    },
-    "common.CohortsFilter.Aggregation": {
-      "properties": {
-        "aggregateProperties": {
-          "$ref": "#/definitions/common.CohortsFilter.Aggregation.AggregateProperties"
-        },
-        "operator": {
-          "$ref": "#/definitions/common.CohortsFilter.Aggregation.OperatorType"
-        },
-        "total": {
-          "$ref": "#/definitions/common.CohortsFilter.Aggregation.Total"
-        },
-        "value": {
-          "items": {
-            "$ref": "#/definitions/common.Any",
-            "type": "object"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "common.CohortsFilter.Aggregation.AggregateProperties": {
-      "properties": {
-        "propertyName": {
-          "type": "string"
-        },
-        "type": {
-          "$ref": "#/definitions/common.CohortsFilter.Aggregation.AggregateProperties.AggregationType"
-        }
-      },
-      "type": "object"
-    },
-    "common.CohortsFilter.Aggregation.AggregateProperties.AggregationType": {
-      "default": "SUM",
-      "enum": [
-        "SUM",
-        "AVG",
-        "MEDIAN",
-        "MIN",
-        "MAX",
-        "DISTINCT_COUNT",
-        "LAST",
-        "FIRST"
-      ],
-      "type": "string"
-    },
-    "common.CohortsFilter.Aggregation.OperatorType": {
-      "default": "EQ",
-      "enum": [
-        "EQ",
-        "NEQ",
-        "GT",
-        "GTE",
-        "LT",
-        "LTE",
-        "BETWEEN",
-        "NOT_BETWEEN"
-      ],
-      "type": "string"
-    },
-    "common.CohortsFilter.Aggregation.Total": {
-      "type": "object"
-    },
-    "common.CohortsGroup": {
-      "properties": {
-        "filters": {
-          "items": {
-            "$ref": "#/definitions/common.CohortsFilter",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "joinOperator": {
-          "$ref": "#/definitions/common.JoinOperator"
-        }
-      },
-      "type": "object"
-    },
-    "common.CohortsQuery": {
-      "properties": {
-        "groups": {
-          "items": {
-            "$ref": "#/definitions/common.CohortsGroup",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "id": {
-          "type": "string"
-        },
-        "joinOperator": {
-          "$ref": "#/definitions/common.JoinOperator",
-          "title": "not support THEN"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "common.CoinID": {
       "properties": {
         "address": {
@@ -2835,12 +2715,6 @@
     },
     "common.SegmentationQuery.Resource": {
       "properties": {
-        "cohortsId": {
-          "type": "string"
-        },
-        "cohortsQuery": {
-          "$ref": "#/definitions/common.CohortsQuery"
-        },
         "multipleNames": {
           "items": {
             "type": "string"
@@ -2858,6 +2732,7 @@
     },
     "common.SegmentationQuery.ResourceType": {
       "default": "EVENTS",
+      "description": " - COHORTS: Cohorts are no longer supported: a query on this resource type is\nrejected. The value stays so that a stored query naming it still decodes\nto it instead of to EVENTS.",
       "enum": [
         "EVENTS",
         "COHORTS"
@@ -2912,6 +2787,7 @@
     },
     "common.Selector.OperatorType": {
       "default": "EQ",
+      "description": "- IN_COHORTS: Cohorts are no longer supported: a selector with this operator is\nrejected. The value stays so that a stored selector naming it still\ndecodes to it instead of to EQ.\n - NOT_IN_COHORTS: No longer supported, see IN_COHORTS.",
       "enum": [
         "EQ",
         "NEQ",
@@ -2932,34 +2808,6 @@
       ],
       "title": "TODO add Date Value and List Value and its data type",
       "type": "string"
-    },
-    "common.SelectorExpr": {
-      "properties": {
-        "logicExpr": {
-          "$ref": "#/definitions/common.SelectorExpr.LogicExpr"
-        },
-        "selector": {
-          "$ref": "#/definitions/common.Selector"
-        }
-      },
-      "title": "TODO migrate segmentationQuery to use this",
-      "type": "object"
-    },
-    "common.SelectorExpr.LogicExpr": {
-      "properties": {
-        "expressions": {
-          "items": {
-            "$ref": "#/definitions/common.SelectorExpr",
-            "type": "object"
-          },
-          "type": "array"
-        },
-        "operator": {
-          "$ref": "#/definitions/common.JoinOperator",
-          "title": "default is AND"
-        }
-      },
-      "type": "object"
     },
     "common.StringList": {
       "properties": {
